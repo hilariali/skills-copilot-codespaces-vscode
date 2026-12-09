@@ -1,94 +1,60 @@
-<header>
-
-<!--
-  <<< Author notes: Course header >>>
-  Read <https://skills.github.com/quickstart> for more information about how to build courses using this template.
-  Include a 1280×640 image, course name in sentence case, and a concise description in emphasis.
-  In your repository settings: enable template repository, add your 1280×640 social image, auto delete head branches.
-  Next to "About", add description & tags; disable releases, packages, & environments.
-  Add your open source license, GitHub uses the MIT license.
--->
-
 # Code with GitHub Copilot
 
-_GitHub Copilot can help you code by offering autocomplete-style suggestions right in VS Code and Codespaces._
+This repository is a GitHub Skills course template for practicing GitHub Copilot in a GitHub Codespace with Visual Studio Code. The course currently starts at step 1 and guides learners through Copilot completions in JavaScript, the Copilot completions panel, and code generation from comments.
 
-</header>
+## What the course covers
 
-<!--
-  <<< Author notes: Step 1 >>>
-  Choose 3-5 steps for your course.
-  The first step is always the hardest, so pick something easy!
-  Link to docs.github.com for further explanations.
-  Encourage users to open new tabs for steps!
--->
+- Configure a Codespace development container to install the `GitHub.copilot` VS Code extension.
+- Create `skills.js` and use Copilot to suggest a JavaScript function.
+- Create `member.js` and review multiple Copilot completions in the completions panel.
+- Create `comments.js` and use a comment such as `// Create web server` to request a code suggestion.
+- Commit and push the exercise files from the Codespace terminal.
 
-## Step 1: Leverage Codespaces with VS Code for Copilot
+The `.github/steps` directory contains the learner instructions. The `.github/workflows` directory contains GitHub Actions that check for the expected files and advance the course step metadata. The current value in `.github/steps/-step.txt` is `1`.
 
-_Welcome to " Develop With AI Powered Code Suggestions Using GitHub Copilot and VS Code"! :wave:_
+## Technology
 
-GitHub Copilot is an AI pair programmer that helps you write code faster and with less work. It draws context from comments and code to suggest individual lines and whole functions instantly. GitHub Copilot is powered by OpenAI Codex, a generative pretrained language model created by OpenAI.
+- GitHub Codespaces
+- Visual Studio Code for the web inside Codespaces
+- GitHub Copilot
+- JavaScript exercises
+- GitHub Actions
+- GitHub Actions workflow actions from `skills/action-check-file` and `skills/action-update-step`
 
-**Copilot works with many code editors including VS Code, Visual Studio, JetBrains IDE, and Neovim.**
+There is no `package.json`, JavaScript runtime configuration, build script, test script, or application server in the repository. No local dependency installation is required by the files currently committed.
 
-Additionally, GitHub Copilot is trained on all languages that appear in public repositories. For each language, the quality of suggestions you receive may depend on the volume and diversity of training data for that language.
+## How to use the course
 
-Using Copilot inside a Codespace shows just how easy it is to get up and running with GitHub's suite of [Collaborative Coding](https://github.com/features#features-collaboration) tools.
+This repository is designed to run through GitHub rather than as a local application.
 
-> **Note**
-> This skills exercise will focus on leveraging GitHub Codespace. It is recommended that you complete the GitHub skill, [Codespaces](https://github.com/skills/code-with-codespaces), before moving forward with this exercise.
+1. Use the repository as a GitHub Skills course or template repository.
+2. Follow the instructions in `README.md` or the matching file in `.github/steps`.
+3. Create `.devcontainer/devcontainer.json` through the GitHub web interface with the `GitHub.copilot` extension listed under `customizations.vscode.extensions`.
+4. Create a Codespace on the `main` branch.
+5. In the Codespace, complete each JavaScript exercise, then use the documented `git add`, `git commit`, and `git push` commands to push the exercise file.
+6. Allow the GitHub Actions workflow for the current step to verify the expected file and update the step metadata.
 
-### :keyboard: Activity: Enable Copilot inside a Codespace
+The workflows can also be started with `workflow_dispatch` from the GitHub Actions interface. Their other triggers are repository creation for the welcome step, or pushes to `main` that change the file associated with the relevant step. The committed repository does not include the learner-created `devcontainer.json`, `skills.js`, `member.js`, or `comments.js` files, so those files are created during the course.
 
-**We recommend opening another browser tab to work through the following activities so you can keep these instructions open for reference.**
+There is no verified local command for building, testing, or starting a server.
 
-Before you open up a codespace on a repository, you can create a development container and define specific extensions or configurations that will be used or installed in your codespace. Let's create this development container and add copilot to the list of extensions.
+## Current limitations
 
-1. Navigating back to your **Code** tab of your repository, click the **Add file** drop-down button, and then click `Create new file`.
-1. Type or paste the following in the empty text field prompt to name your file.
-   ```
-   .devcontainer/devcontainer.json
-   ```
-1. In the body of the new **.devcontainer/devcontainer.json** file, add the following content:
-   ```
-   {
-       // Name this configuration
-       "name": "Codespace for Skills!",
-       "customizations": {
-           "vscode": {
-               "extensions": [
-                   "GitHub.copilot"
-               ]
-           }
-       }
-   }
-   ```
-1. Select the option to **Commit directly to the `main` branch**, and then click the **Commit new file** button.
-1. Navigate back to the home page of your repository by clicking the **Code** tab located at the top left of the screen.
-1. Click the **Code** button located in the middle of the page.
-1. Click the **Codespaces** tab on the box that pops up.
-1. Click the **Create codespace on main** button.
+- The repository is a guided exercise, not a standalone application or reusable JavaScript package.
+- The current checkout is at course step 1; later exercise files are intentionally absent until a learner creates them.
+- The course requires GitHub, a Codespace, access to GitHub Copilot, and permission to push to the repository.
+- Copilot suggestions are generated by the service and may differ from the examples shown in the instructions.
+- The workflow files use version tags such as `actions/checkout@v3` and `skills/action-check-file@v1` rather than immutable commit SHAs.
+- The workflow comments and step-specific checks assume the expected learner files and the `main` branch.
 
-   **Wait about 2 minutes for the codespace to spin itself up.**
+## Security notes
 
-1. Verify your codespace is running. The browser should contain a VS Code web-based editor and a terminal should be present such as the below:
-   ![Screen Shot 2023-03-09 at 9 09 07 AM](https://user-images.githubusercontent.com/26442605/224102962-d0222578-3f10-4566-856d-8d59f28fcf2e.png)
-1. The `copilot` extension should show up in the VS Code extension list. Click the extensions sidebar tab. You should see the following:
-   ![Screen Shot 2023-03-09 at 9 04 13 AM](https://user-images.githubusercontent.com/26442605/224102514-7d6d2f51-f435-401d-a529-7bae3ae3e511.png)
+Review generated Copilot code before accepting or committing it. Do not place credentials, tokens, or private data in prompts, comments, generated files, or commits.
 
-**Wait about 60 seconds then refresh your repository landing page for the next step.**
+The workflows request `contents: write` so they can update the course step metadata. They use the repository-provided `GITHUB_TOKEN` through the `skills/action-update-step` action. Review workflow changes and the permissions granted to Actions before using this repository in an organization.
 
-<footer>
+The repository contains no committed private keys, hard-coded credentials, `node_modules`, log files, or other generated build artifacts in the audited checkout. The `.gitignore` excludes common archive, log, database, and operating-system files, but it is not a substitute for reviewing files before committing them.
 
-<!--
-  <<< Author notes: Footer >>>
-  Add a link to get support, GitHub status page, code of conduct, license link.
--->
+## License
 
----
-
-Get help: [Post in our discussion board](https://github.com/skills/.github/discussions) &bull; [Review the GitHub status page](https://www.githubstatus.com/)
-
-&copy; 2023 GitHub &bull; [Code of Conduct](https://www.contributor-covenant.org/version/2/1/code_of_conduct/code_of_conduct.md) &bull; [MIT License](https://gh.io/mit)
-
-</footer>
+This project is distributed under the MIT License. See [`LICENSE`](LICENSE).
